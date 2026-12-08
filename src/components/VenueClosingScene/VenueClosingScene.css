@@ -1,0 +1,119 @@
+.venue-closing-scene {
+  position: relative;
+  width: 100%;
+  padding: 20px 24px 68px;
+  background-color: var(--color-page-cream);
+  text-align: center;
+  container-type: inline-size;
+}
+
+.closing-lotus-divider {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  margin: 0 auto 22px;
+  display: block;
+}
+
+.closing-card {
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 24px 20px 28px;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 20%, #fffdf8 0%, #f7efe0 100%);
+  border: 1px solid rgba(196, 152, 76, 0.35);
+  box-shadow: 0 12px 30px rgba(72, 42, 20, 0.08);
+}
+
+.closing-card__eyebrow {
+  font-family: var(--font-sans-ui);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #9e7540;
+  margin-bottom: 6px;
+}
+
+.closing-card__venue {
+  font-family: var(--font-editorial-serif);
+  font-weight: 700;
+  font-size: 20px;
+  color: #5b1826;
+  margin-bottom: 6px;
+}
+
+.closing-card__address {
+  font-family: var(--font-editorial-serif);
+  font-size: 13px;
+  line-height: 1.45;
+  color: #6b5646;
+  margin-bottom: 16px;
+}
+
+.closing-card__qr-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.closing-card__qr-frame {
+  width: 118px;
+  height: 118px;
+  padding: 5px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(196, 152, 76, 0.45);
+  box-shadow: 0 5px 16px rgba(72, 42, 20, 0.08);
+}
+
+.closing-card__qr-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.closing-card__qr-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-sans-ui);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7c142a;
+}
+
+.closing-card__rule {
+  width: 64px;
+  height: 1px;
+  margin: 18px auto 16px;
+  background: linear-gradient(90deg, transparent, #c79a4b, transparent);
+}
+
+.closing-card__presence {
+  font-family: var(--font-script);
+  font-size: clamp(26px, 7cqw, 31px);
+  color: #8f6835;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.closing-card__families {
+  font-family: var(--font-editorial-serif);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  color: #5b1826;
+  margin-bottom: 8px;
+}
+
+.closing-card__hashtag {
+  font-family: var(--font-sans-ui);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #9e7540;
+}

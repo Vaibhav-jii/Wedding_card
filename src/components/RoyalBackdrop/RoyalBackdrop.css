@@ -1,0 +1,53 @@
+.royal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-backdrop);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.royal-backdrop__glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(168, 22, 52, 0.26) 0%, transparent 62%),
+    radial-gradient(circle at 0% 0%, rgba(216, 184, 106, 0.12) 0%, transparent 32%),
+    radial-gradient(circle at 100% 100%, rgba(216, 184, 106, 0.12) 0%, transparent 32%);
+}
+
+.royal-backdrop__arch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 170px;
+}
+
+.royal-backdrop__filigree {
+  position: absolute;
+  bottom: 0;
+  width: 260px;
+  height: 220px;
+}
+
+.royal-backdrop__filigree--left {
+  left: 24px;
+}
+
+.royal-backdrop__filigree--right {
+  right: 24px;
+  transform: scaleX(-1);
+}
+
+.royal-backdrop__border-frame {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(216, 184, 106, 0.24);
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .royal-backdrop {
+    display: none;
+  }
+}

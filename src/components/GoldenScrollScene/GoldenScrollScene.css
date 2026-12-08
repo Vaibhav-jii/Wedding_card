@@ -1,0 +1,259 @@
+.scroll-scene {
+  position: relative;
+  width: 100%;
+  padding: clamp(16px, 4vw, 28px) 8px clamp(24px, 5vw, 38px);
+  background-color: var(--color-page-cream);
+  container-type: inline-size;
+}
+
+.scroll-assembly {
+  position: relative;
+  width: 100%;
+  max-width: 410px;
+  margin: 0 auto;
+}
+
+/* Cylindrical wooden-gold scroll rollers */
+.scroll-roller {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 26px;
+  filter: drop-shadow(0 4px 8px rgba(72, 46, 18, 0.25));
+}
+
+.scroll-roller__body {
+  flex: 1;
+  height: 20px;
+  border-radius: 3px;
+  background: linear-gradient(180deg,
+      #fff4d2 0%,
+      #e5bf6e 22%,
+      #fbf0ce 42%,
+      #c6933f 72%,
+      #8c5e1a 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.65);
+  border-bottom: 1px solid rgba(85, 52, 12, 0.5);
+}
+
+.scroll-roller__finial {
+  display: flex;
+  align-items: center;
+}
+
+.scroll-roller__collar {
+  width: 12px;
+  height: 24px;
+  border-radius: 3px;
+  background: linear-gradient(180deg,
+      #f9e29d 0%,
+      #c99137 45%,
+      #7f5214 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+
+.scroll-roller__tip {
+  width: 14px;
+  height: 15px;
+  background: radial-gradient(circle at 35% 35%, #fbe8ad, #b87e28 65%, #754911);
+}
+
+.scroll-roller__finial--left .scroll-roller__tip {
+  border-radius: 10px 0 0 10px;
+  margin-right: -1px;
+}
+
+.scroll-roller__finial--right .scroll-roller__tip {
+  border-radius: 0 10px 10px 0;
+  margin-left: -1px;
+}
+
+/* Stage & clip-path parchment */
+.scroll-parchment-stage {
+  position: relative;
+  width: 90%;
+  margin: -4px auto 0;
+}
+
+.scroll-parchment-mask {
+  width: 100%;
+  will-change: clip-path;
+}
+
+.scroll-parchment {
+  position: relative;
+  width: 100%;
+  padding: 24px 18px 18px;
+  background:
+    radial-gradient(ellipse at 50% 45%,
+      #fffcf5 0%,
+      #fbf3e3 65%,
+      #f5e8ce 100%);
+  box-shadow:
+    inset 12px 0 18px -12px rgba(154, 118, 60, 0.28),
+    inset -12px 0 18px -12px rgba(154, 118, 60, 0.28),
+    0 8px 24px rgba(84, 58, 25, 0.14);
+}
+
+.scroll-parchment__border-outer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 8px;
+  right: 8px;
+  border-left: 2px solid #cfa34f;
+  border-right: 2px solid #cfa34f;
+  pointer-events: none;
+}
+
+.scroll-parchment__border-inner {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 12px;
+  right: 12px;
+  border-left: 0.75px solid rgba(207, 163, 79, 0.55);
+  border-right: 0.75px solid rgba(207, 163, 79, 0.55);
+  pointer-events: none;
+}
+
+.scroll-corner-ornament {
+  position: absolute;
+  top: 6px;
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+}
+
+.scroll-corner-ornament--tl {
+  left: 12px;
+}
+
+.scroll-corner-ornament--tr {
+  right: 12px;
+  transform: scaleX(-1);
+}
+
+/* Inner blessing text container */
+.scroll-inner-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #4f3a2e;
+}
+
+.scroll-inner-copy__crest {
+  color: #7d2534;
+  margin-bottom: 8px;
+}
+
+.scroll-shloka {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-devanagari-serif);
+  font-size: clamp(10.5px, 2.85cqw, 12.2px);
+  line-height: 1.5;
+  color: #6b523d;
+  margin-bottom: 14px;
+}
+
+.scroll-blessings-intro {
+  font-family: var(--font-editorial-serif);
+  font-style: italic;
+  font-size: clamp(13.5px, 3.6cqw, 15px);
+  color: #816854;
+  margin-bottom: 5px;
+}
+
+.scroll-grandparents {
+  font-family: var(--font-editorial-serif);
+  line-height: 1.38;
+  color: #5b1d28;
+  margin-bottom: 12px;
+}
+
+.scroll-grandparents__primary {
+  font-size: clamp(16.5px, 4.5cqw, 18.5px);
+  font-weight: 700;
+}
+
+.scroll-grandparents__late {
+  font-size: clamp(13px, 3.5cqw, 14.5px);
+  font-weight: 500;
+}
+
+.scroll-request {
+  font-family: var(--font-editorial-serif);
+  font-style: italic;
+  font-size: clamp(12.5px, 3.35cqw, 13.8px);
+  line-height: 1.45;
+  color: #6b5645;
+  max-width: 318px;
+  margin-bottom: 14px;
+}
+
+.scroll-couple-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.scroll-couple-name {
+  font-family: var(--font-editorial-serif);
+  font-weight: 600;
+  font-size: clamp(28px, 8cqw, 34px);
+  color: #4b2d22;
+  line-height: 1.12;
+  margin-bottom: 3px;
+}
+
+.scroll-relation-inline {
+  font-style: italic;
+  font-weight: 600;
+  color: #7c6654;
+}
+
+.scroll-parents {
+  font-family: var(--font-editorial-serif);
+  font-weight: 700;
+  font-size: clamp(12px, 3.3cqw, 13.5px);
+  line-height: 1.35;
+  color: #3a2920;
+  white-space: nowrap;
+}
+
+.scroll-parents--bride {
+  margin-bottom: 3px;
+}
+
+.scroll-couple-connector {
+  font-family: var(--font-script);
+  font-size: clamp(20px, 5.4cqw, 24px);
+  color: #9e7540;
+  margin: 5px 0 3px;
+}
+
+.scroll-lotus-border {
+  width: 100%;
+  max-width: 290px;
+  height: auto;
+  margin-top: 10px;
+  margin-bottom: -4px;
+  display: block;
+}
+
+/* Bottom roller stretches full width of scroll-assembly relative to parchment-stage */
+.scroll-roller--bottom {
+  position: relative;
+  width: 111.111%;
+  margin-left: -5.555%;
+  margin-top: -6px;
+  will-change: transform;
+}

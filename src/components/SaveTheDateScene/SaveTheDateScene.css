@@ -1,0 +1,262 @@
+.save-date-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-page-cream);
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.save-date-maroon-slab {
+  position: relative;
+  width: 100%;
+  background: radial-gradient(ellipse at 50% 48%,
+      #771027 0%,
+      #620b1e 55%,
+      #4e0616 100%);
+}
+
+.save-date-band {
+  position: relative;
+  padding: clamp(20px, 4vh, 32px) 18px clamp(24px, 4.8vh, 36px);
+  background: transparent;
+  color: #fff6ed;
+  text-align: center;
+}
+
+.save-date-cream-apron {
+  height: 12px;
+  background-color: var(--color-page-cream);
+}
+
+.save-date-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.save-date-sparkle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 224, 178, 0.72);
+  box-shadow: 0 0 6px rgba(255, 224, 178, 0.55);
+  animation: dustTwinkle 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes dustTwinkle {
+  0% {
+    opacity: 0.15;
+    transform: scale(0.7);
+  }
+
+  100% {
+    opacity: 0.9;
+    transform: scale(1.25);
+  }
+}
+
+.save-date-confetti {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.save-date-header {
+  position: relative;
+  z-index: 3;
+  margin-bottom: 22px;
+}
+
+.save-date-header__eyebrow {
+  font-family: var(--font-script);
+  font-size: clamp(19px, 5cqw, 24px);
+  color: #eac78b;
+  margin-bottom: 2px;
+}
+
+.save-date-header__title {
+  font-family: var(--font-editorial-serif);
+  font-weight: 600;
+  font-size: clamp(28px, 7.6cqw, 34px);
+  color: #fffaf3;
+  margin-bottom: 8px;
+}
+
+.save-date-header__subtitle {
+  font-family: var(--font-editorial-serif);
+  font-style: italic;
+  font-size: clamp(12.5px, 3.2cqw, 14px);
+  line-height: 1.5;
+  color: rgba(255, 238, 222, 0.86);
+}
+
+/* Split shutter viewport box */
+.shutter-window {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 332px;
+  height: 232px;
+  margin: 0 auto;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(24, 2, 8, 0.45);
+}
+
+/* Revealed glassmorphic countdown panel */
+.countdown-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 25%,
+      rgba(136, 22, 48, 0.9) 0%,
+      rgba(92, 10, 29, 0.96) 100%);
+  border: 1px solid rgba(255, 220, 178, 0.25);
+  border-radius: 16px;
+}
+
+.countdown-card__icon {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.countdown-card__eyebrow {
+  font-family: var(--font-sans-ui);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: #efd49d;
+  margin-bottom: 8px;
+}
+
+.countdown-card__date {
+  font-family: var(--font-editorial-serif);
+  font-weight: 700;
+  font-size: clamp(25px, 6.8cqw, 30px);
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.countdown-card__ornament {
+  font-size: 11px;
+  color: rgba(239, 212, 157, 0.72);
+  line-height: 1;
+}
+
+/* Splitting cream cover doors */
+.shutter-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.2%;
+  background: linear-gradient(180deg, #faf1de 0%, #f3e4c7 100%);
+  z-index: 6;
+  will-change: transform;
+}
+
+.shutter-door--left {
+  left: 0;
+  border-right: 0.5px solid rgba(154, 118, 60, 0.25);
+}
+
+.shutter-door--right {
+  right: 0;
+  border-left: 0.5px solid rgba(154, 118, 60, 0.25);
+}
+
+.shutter-door__inner-border {
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  left: 7px;
+  right: 7px;
+  border: 1px solid rgba(186, 146, 72, 0.48);
+  pointer-events: none;
+}
+
+.shutter-door--left .shutter-door__inner-border {
+  border-right: none;
+  border-radius: 10px 0 0 10px;
+}
+
+.shutter-door--right .shutter-door__inner-border {
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+}
+
+/* Pull seal button & vertical track */
+.shutter-pull-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.shutter-slit-track {
+  position: absolute;
+  top: 14px;
+  width: 2px;
+  height: 112px;
+  background: linear-gradient(to bottom,
+      rgba(130, 96, 54, 0.22),
+      rgba(130, 96, 54, 0.58));
+  border-radius: 2px;
+}
+
+.pull-seal-btn {
+  position: relative;
+  margin-top: 84px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: none;
+  background: radial-gradient(circle at 32% 30%, #b02837, #7c0c1b 60%, #4b030c 100%);
+  box-shadow: 0 5px 12px rgba(48, 8, 12, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+
+.pull-seal-btn__ring {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 232, 200, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pull-seal-btn__text {
+  font-family: var(--font-sans-ui);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #fff3e4;
+}
+
+.shutter-pull-prompt {
+  margin-top: 22px;
+  font-family: var(--font-sans-ui);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #a17946;
+}

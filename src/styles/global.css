@@ -1,0 +1,59 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--color-maroon-deep);
+  color: var(--color-ink-sepia);
+  font-family: var(--font-editorial-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Outer royal desktop backdrop shell */
+.app-shell {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  background: radial-gradient(
+    circle at 50% 25%,
+    #78071f 0%,
+    #5a0015 45%,
+    #36020d 100%
+  );
+  overflow-x: hidden;
+}
+
+/* Centered mobile invitation viewport */
+.invitation-viewport {
+  position: relative;
+  z-index: var(--z-stage);
+  width: 100%;
+  max-width: var(--stage-max-width);
+  min-height: 100dvh;
+  background-color: var(--color-page-cream);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(216, 184, 106, 0.2);
+  overflow-x: clip;
+}
+
+/* On true mobile screens, occupy full viewport seamlessly */
+@media (max-width: 480px) {
+  .app-shell {
+    background: var(--color-ivory-base);
+  }
+
+  .invitation-viewport {
+    max-width: 100%;
+    box-shadow: none;
+  }
+}

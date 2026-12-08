@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+*.mp4
+*.mp3
+frames_2fps/
+frames_5fps/
+contact_sheet.jpg
+ref_*.png
+REFERENCE_ANALYSIS.md

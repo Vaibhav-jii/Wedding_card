@@ -1,0 +1,366 @@
+.opening-stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 620px;
+  max-height: 920px;
+  overflow: hidden;
+  background-color: #faf3e8;
+}
+
+.envelope-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: inline-size;
+  background-color: var(--color-ivory-base);
+  user-select: none;
+}
+
+/* Golden sunburst glow behind seal triggered mid-reveal (1.0s-2.6s) */
+.envelope-sunbeams {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: 390px;
+  height: 390px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle, rgba(255, 252, 232, 0.98) 0%, rgba(253, 235, 176, 0.72) 28%, transparent 66%),
+    repeating-conic-gradient(from 0deg,
+      rgba(255, 245, 200, 0.72) 0deg 9deg,
+      rgba(255, 245, 200, 0.1) 9deg 22deg);
+  mask-image: radial-gradient(circle, black 20%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle, black 20%, transparent 72%);
+  will-change: transform, opacity;
+}
+
+/* Warm cotton-paper base layer behind the envelope flaps */
+.envelope-base {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(ellipse at 50% 42%,
+      var(--color-ivory-light) 0%,
+      var(--color-ivory-base) 58%,
+      var(--color-ivory-warm) 100%);
+}
+
+/* ===== SIDE WINGS (LEFT & RIGHT FLAPS) ===== */
+.envelope-wing {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.envelope-wing__surface {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.envelope-wing--left .envelope-wing__surface {
+  clip-path: polygon(0% 10%, 54% 46%, 0% 88%);
+  background: linear-gradient(95deg,
+      #e2d9ca 0%,
+      #dad0c0 54%,
+      #cfc4b1 100%);
+}
+
+.envelope-wing--right .envelope-wing__surface {
+  clip-path: polygon(100% 10%, 46% 46%, 100% 88%);
+  background: linear-gradient(265deg,
+      #e4dcd0 0%,
+      #dcd2c3 54%,
+      #d1c6b4 100%);
+}
+
+/* ===== BOTTOM TRIANGULAR ENVELOPE PANEL ===== */
+.envelope-bottom-shadow-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  filter:
+    drop-shadow(0 -2px 6px rgba(68, 49, 32, 0.14)) drop-shadow(0 -1px 2px rgba(68, 49, 32, 0.1));
+}
+
+.envelope-bottom-panel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  clip-path: polygon(0% 78.5%, 44.5% 44%, 55.5% 44%, 100% 78.5%, 100% 100%, 0% 100%);
+  background:
+    radial-gradient(circle at 50% 58%,
+      rgba(245, 240, 232, 0.78) 0%,
+      rgba(229, 220, 206, 0.14) 55%),
+    linear-gradient(180deg,
+      #e8e0d4 44%,
+      #e2d9c9 72%,
+      #dad0be 100%);
+}
+
+.envelope-bottom-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+      rgba(255, 253, 248, 0.28) 44.5%,
+      transparent 54%);
+  pointer-events: none;
+}
+
+/* ===== TOP TRIANGULAR ENVELOPE FLAP ===== */
+.envelope-top-shadow-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  transform-origin: top center;
+  filter:
+    drop-shadow(0 5px 9px rgba(48, 33, 19, 0.28)) drop-shadow(0 2px 3px rgba(48, 33, 19, 0.18));
+}
+
+.envelope-top-flap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 15%, 53% 44.5%, 47% 44.5%, 0% 15%);
+  background:
+    radial-gradient(ellipse at 54% 24%,
+      #eee9de 0%,
+      #e7dfd2 55%,
+      #dfd6c7 100%);
+}
+
+.envelope-top-flap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.2) 0%,
+      transparent 30%,
+      rgba(130, 110, 88, 0.06) 44.5%);
+  pointer-events: none;
+}
+
+/* ===== BLIND-EMBOSSED FLORAL RELIEFS ===== */
+.embossed-relief {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.56;
+  filter: brightness(1.03) contrast(0.76);
+  mix-blend-mode: multiply;
+}
+
+/* Top flap symmetrical rose vines hugging upper corners only */
+.embossed-relief--top-left {
+  top: -1%;
+  left: -3%;
+  width: 44cqw;
+  transform: rotate(-8deg);
+  opacity: 0.5;
+}
+
+.embossed-relief--top-right {
+  top: -1%;
+  right: -3%;
+  width: 44cqw;
+  transform: scaleX(-1) rotate(-8deg);
+  opacity: 0.5;
+}
+
+/* Left & right wing upright rose stems centered at mid-height */
+.embossed-relief--mid-left {
+  top: 26%;
+  left: -19%;
+  width: 49cqw;
+  transform: rotate(38deg);
+  opacity: 0.54;
+}
+
+.embossed-relief--mid-right {
+  top: 26%;
+  right: -19%;
+  width: 49cqw;
+  transform: scaleX(-1) rotate(38deg);
+  opacity: 0.54;
+}
+
+/* Bottom corner rose clusters — compact so wide separation at bottom center */
+.embossed-relief--bottom-left {
+  bottom: -1.5%;
+  left: -4%;
+  width: 48cqw;
+  transform: scaleY(-1) rotate(4deg);
+  opacity: 0.54;
+}
+
+.embossed-relief--bottom-right {
+  bottom: -1.5%;
+  right: -4%;
+  width: 48cqw;
+  transform: scale(-1, -1) rotate(4deg);
+  opacity: 0.54;
+}
+
+.envelope-divider {
+  width: clamp(13px, 3.6cqw, 15.5px);
+  height: clamp(13px, 3.6cqw, 15.5px);
+  color: #7c6b5b;
+}
+
+/* ===== CRIMSON GANESHA WAX SEAL ===== */
+.wax-seal-wrapper {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  width: clamp(102px, 29.5cqw, 126px);
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.wax-seal__under-shadow {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+      rgba(42, 10, 8, 0.44) 0%,
+      rgba(42, 10, 8, 0.16) 64%,
+      transparent 78%);
+  transform: translateY(5px);
+  filter: blur(5px);
+}
+
+.wax-seal__image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 5px 8px rgba(38, 12, 8, 0.42)) drop-shadow(0 1px 2px rgba(38, 12, 8, 0.3));
+}
+
+/* ===== BOTTOM CONTENT: SHUBH VIVAH & SHLOKA ===== */
+.envelope-bottom-content {
+  position: absolute;
+  top: 54.8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 84%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 6;
+}
+
+.envelope-divider--above-title {
+  margin-bottom: clamp(9px, 1.6vh, 14px);
+}
+
+.shubh-vivah-lockup {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #6c5a4a;
+  margin-bottom: clamp(10px, 1.8vh, 15px);
+}
+
+.shubh-vivah-title {
+  font-family: var(--font-devanagari-serif);
+  font-size: clamp(29px, 8.4cqw, 36px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: #6c5a4a;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+}
+
+.shubh-flourish {
+  position: absolute;
+  width: clamp(33px, 9.6cqw, 42px);
+  height: clamp(28px, 8.2cqw, 36px);
+  color: #776554;
+  pointer-events: none;
+}
+
+.shubh-flourish--left {
+  left: clamp(-20px, -5cqw, -14px);
+  bottom: clamp(-10px, -2.5cqw, -6px);
+  transform: rotate(-4deg);
+}
+
+.shubh-flourish--right {
+  right: clamp(-22px, -5.8cqw, -16px);
+  bottom: clamp(-5px, -1.2cqw, -2px);
+}
+
+.sanskrit-shloka {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-devanagari-serif);
+  font-size: clamp(11px, 3cqw, 13px);
+  font-weight: 400;
+  line-height: 1.48;
+  color: #6b5a4b;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+  margin-bottom: clamp(10px, 1.8vh, 15px);
+}
+
+/* ===== AMBIENT BLOOM & PAPER GRAIN OVERLAYS ===== */
+.envelope-reveal-bloom {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: 280px;
+  height: 280px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle,
+      rgba(255, 253, 244, 1) 0%,
+      rgba(255, 244, 206, 0.92) 38%,
+      rgba(247, 224, 165, 0.52) 64%,
+      transparent 82%);
+  z-index: 7;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.envelope-paper-grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 8;
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.envelope-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  box-shadow: inset 0 0 32px rgba(102, 82, 62, 0.14);
+}

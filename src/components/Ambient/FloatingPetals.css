@@ -1,0 +1,31 @@
+.floating-petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-petals);
+  overflow: hidden;
+  transition: opacity 0.35s ease;
+}
+
+.floating-petals--hidden {
+  opacity: 0;
+}
+
+.floating-petal {
+  position: absolute;
+  top: -36px;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 2px 3px rgba(107, 15, 35, 0.16));
+}
+
+.floating-petal--rose path {
+  fill: #d87a8d;
+}
+
+.floating-petal--blush path {
+  fill: #e7a1ae;
+}
+
+.floating-petal--crimson path {
+  fill: #b9445e;
+}

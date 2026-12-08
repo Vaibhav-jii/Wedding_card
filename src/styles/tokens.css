@@ -1,0 +1,43 @@
+/* Design tokens grounded in REFERENCE_ANALYSIS.md & New_facebook_video.mp4 */
+:root {
+  /* Primary Envelope Ivory Palette (sampled directly from ref_phone_inner.png) */
+  --color-ivory-light: #e9e2d6;
+  --color-ivory-base: #e4dace;
+  --color-ivory-warm: #dcd3c4;
+  --color-ivory-mid: #d3c9b9;
+  --color-ivory-shadow: #c2b7a5;
+  --color-ivory-deep: #aca18f;
+
+  /* Site Page & Maroon Accent Palette */
+  --color-page-cream: #faf6f1;
+  --color-maroon-deep: #43040e;
+  --color-maroon-rich: #6b0f23;
+  --color-maroon-royal: #5a0015;
+  --color-maroon-wax-highlight: #9f3643;
+  --color-maroon-wax-mid: #6e101c;
+  --color-maroon-wax-dark: #370309;
+
+  /* Metallics & Ink */
+  --color-gold-champagne: #d8b86a;
+  --color-gold-antique: #b89242;
+  --color-ink-sepia: #5c4b3b;
+  --color-ink-muted: #726152;
+  --color-ink-light-sepia: #877564;
+
+  /* Typography */
+  --font-devanagari-serif: 'Tiro Devanagari Sanskrit', 'Noto Serif Devanagari', serif;
+  --font-devanagari-display: 'Noto Serif Devanagari', 'Tiro Devanagari Sanskrit', serif;
+  --font-editorial-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-script: 'Allura', 'Great Vibes', cursive;
+  --font-sans-ui: 'Montserrat', sans-serif;
+
+  /* Layout Dimensions */
+  --stage-max-width: 430px;
+  --stage-aspect-min-height: 100dvh;
+
+  /* Z-index layers */
+  --z-backdrop: 1;
+  --z-stage: 10;
+  --z-envelope: 50;
+  --z-petals: 70;
+}
